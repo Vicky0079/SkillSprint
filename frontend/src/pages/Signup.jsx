@@ -1,15 +1,20 @@
-import { LogoIcon } from '../components/Logo';
 import { useState, useContext } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import Starfield from '../components/Starfield';
-import { motion } from 'framer-motion';
-import { Mail, Lock, User, ArrowRight, Sparkles, GraduationCap, Building2, Gift } from 'lucide-react';
+import AuthLayout from '../components/AuthLayout';
+import { Mail, Lock, User, GraduationCap, Building2, Gift, Eye, EyeOff, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+
+const ROLES = [
+  { id: 'STUDENT', label: 'Student', hint: 'Practice and get hired', icon: GraduationCap },
+  { id: 'COMPANY', label: 'Company', hint: 'Post challenges, find talent', icon: Building2 },
+];
 
 const Signup = () => {
   const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'STUDENT', referralCode: (searchParams.get('ref') || '').toUpperCase() });
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const { register } = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -17,151 +22,124 @@ const Signup = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
     try {
       await register(formData.name, formData.email, formData.password, formData.role, formData.referralCode);
-      toast.success('Account created! Welcome to SkillSprint 🎉');
+      toast.success('Account created. Welcome to SkillSprint!');
       navigate('/dashboard');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Signup failed');
+      toast.error(err.response?.data?.message || 'Sign up failed. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen cosmic-bg relative flex items-center justify-center p-6">
-      <Starfield />
+    <AuthLayout>
+      <h2 className="text-3xl font-extrabold text-slate-900">Create your account</h2>
+      <p className="text-slate-600 mt-2">Free to start. No credit card needed.</p>
 
-      <div className="absolute top-10 left-10 w-72 h-72 bg-sky-500/30 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-purple-500/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative w-full max-w-md z-10"
-      >
-        <div className="absolute -inset-1 bg-gradient-to-r from-sky-600 via-purple-600 to-indigo-600 rounded-3xl blur-2xl opacity-50" />
-
-        <div className="relative glass-strong rounded-3xl p-8 border border-purple-500/20">
-          <div className="text-center mb-8">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: 'spring' }} className="inline-flex mb-4"><LogoIcon size={64} /></motion.div>
-            <h2 className="text-3xl font-bold font-display mb-2">
-              Join <span className="brand-text">SkillSprint</span>
-            </h2>
-            <p className="text-gray-400 text-sm">Start your journey to mastery</p>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <div>
+          <span className="block text-sm font-semibold text-slate-700 mb-1.5">I am a</span>
+          <div className="grid grid-cols-2 gap-3">
+            {ROLES.map((role) => {
+              const selected = formData.role === role.id;
+              return (
+                <button
+                  key={role.id}
+                  type="button"
+                  onClick={() => setFormData({ ...formData, role: role.id })}
+                  aria-pressed={selected}
+                  className={`text-left p-3.5 rounded-xl border transition-colors ${
+                    selected ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600' : 'border-slate-300 bg-white hover:border-slate-400'
+                  }`}
+                >
+                  <role.icon className={`w-5 h-5 mb-2 ${selected ? 'text-blue-600' : 'text-slate-500'}`} />
+                  <p className="font-semibold text-sm text-slate-900">{role.label}</p>
+                  <p className="text-xs text-slate-500 mt-0.5">{role.hint}</p>
+                </button>
+              );
+            })}
           </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Full Name</label>
-              <div className="relative">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input
-                  type="text"
-                  name="name"
-                  onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl glass border border-slate-700/50 focus:outline-none input-glow text-white placeholder-gray-500"
-                  placeholder="John Doe"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Email</label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input
-                  type="email"
-                  name="email"
-                  onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl glass border border-slate-700/50 focus:outline-none input-glow text-white placeholder-gray-500"
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Password</label>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input
-                  type="password"
-                  name="password"
-                  onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl glass border border-slate-700/50 focus:outline-none input-glow text-white placeholder-gray-500"
-                  placeholder="••••••••"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">I am a...</label>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => setFormData({ ...formData, role: 'STUDENT' })}
-                  className={`flex items-center justify-center gap-2 py-3.5 rounded-xl border transition-all ${
-                    formData.role === 'STUDENT'
-                      ? 'bg-gradient-to-r from-blue-600/30 to-purple-600/30 border-purple-500 text-white glow-purple'
-                      : 'glass border-slate-700/50 text-gray-400 hover:text-white'
-                  }`}
-                >
-                  <GraduationCap className="w-5 h-5" />
-                  <span className="font-semibold text-sm">Student</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFormData({ ...formData, role: 'COMPANY' })}
-                  className={`flex items-center justify-center gap-2 py-3.5 rounded-xl border transition-all ${
-                    formData.role === 'COMPANY'
-                      ? 'bg-gradient-to-r from-green-600/30 to-emerald-600/30 border-emerald-500 text-white'
-                      : 'glass border-slate-700/50 text-gray-400 hover:text-white'
-                  }`}
-                >
-                  <Building2 className="w-5 h-5" />
-                  <span className="font-semibold text-sm">Company</span>
-                </button>
-              </div>
-            </div>
-
-            {formData.role === 'STUDENT' && (
-              <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">Invite code <span className="text-gray-500">(optional)</span></label>
-                <div className="relative">
-                  <Gift className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                  <input
-                    type="text"
-                    name="referralCode"
-                    value={formData.referralCode}
-                    onChange={(e) => setFormData({ ...formData, referralCode: e.target.value.toUpperCase() })}
-                    className="w-full pl-12 pr-4 py-3.5 rounded-xl glass border border-slate-700/50 focus:outline-none input-glow text-white placeholder-gray-500 font-mono tracking-widest"
-                    placeholder="SAXXXXXX"
-                  />
-                </div>
-                <p className="text-xs text-gray-500 mt-1.5">Got a code from a friend? You both win free Premium days.</p>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3.5 bg-gradient-to-r from-sky-600 via-purple-600 to-indigo-600 hover:from-sky-500 hover:via-purple-500 hover:to-indigo-500 rounded-xl font-bold transition-all btn-shimmer glow-purple flex items-center justify-center gap-2 group mt-2"
-            >
-              Create Account
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </form>
-
-          <p className="text-center text-sm mt-6 text-gray-400">
-            Already have an account?{' '}
-            <Link to="/login" className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-purple-400 font-semibold hover:underline">
-              Sign in
-            </Link>
-          </p>
         </div>
-      </motion.div>
-    </div>
+
+        <div>
+          <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-1.5">Full name</label>
+          <div className="relative">
+            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <input id="name" type="text" name="name" autoComplete="name" onChange={handleChange} className="field" placeholder="Your full name" required />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
+          <div className="relative">
+            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <input id="email" type="email" name="email" autoComplete="email" onChange={handleChange} className="field" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="password" className="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+          <div className="relative">
+            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              autoComplete="new-password"
+              onChange={handleChange}
+              className="field pr-12"
+              placeholder="Create a password"
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 rounded-md"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {formData.role === 'STUDENT' && (
+          <div>
+            <label htmlFor="referralCode" className="block text-sm font-semibold text-slate-700 mb-1.5">
+              Invite code <span className="font-normal text-slate-500">(optional)</span>
+            </label>
+            <div className="relative">
+              <Gift className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <input
+                id="referralCode"
+                type="text"
+                name="referralCode"
+                value={formData.referralCode}
+                onChange={(e) => setFormData({ ...formData, referralCode: e.target.value.toUpperCase() })}
+                className="field font-mono tracking-widest"
+                placeholder="SAXXXXXX"
+              />
+            </div>
+            <p className="text-xs text-slate-500 mt-1.5">Got a code from a friend? You both get free Premium days.</p>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-70 text-white font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm"
+        >
+          {submitting ? (<><Loader2 className="w-5 h-5 animate-spin" /> Creating account…</>) : 'Create account'}
+        </button>
+      </form>
+
+      <p className="text-center text-sm mt-8 text-slate-600">
+        Already have an account?{' '}
+        <Link to="/login" className="text-blue-600 font-semibold hover:underline">Sign in</Link>
+      </p>
+    </AuthLayout>
   );
 };
 

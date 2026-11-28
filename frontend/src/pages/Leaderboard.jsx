@@ -7,14 +7,14 @@ import Starfield from '../components/Starfield';
 import { AuthContext } from '../context/AuthContext';
 
 const PODIUM = {
-  0: { ring: 'from-amber-300 to-amber-500', glow: 'shadow-amber-500/30', text: 'text-amber-300', height: 'h-40', label: '1st' },
-  1: { ring: 'from-slate-200 to-slate-400', glow: 'shadow-slate-300/20', text: 'text-slate-200', height: 'h-32', label: '2nd' },
-  2: { ring: 'from-orange-300 to-orange-600', glow: 'shadow-orange-500/20', text: 'text-orange-300', height: 'h-28', label: '3rd' },
+  0: { ring: 'from-amber-300 to-amber-500', glow: 'shadow-amber-500/30', text: 'text-amber-700', height: 'h-40', label: '1st' },
+  1: { ring: 'from-slate-200 to-slate-400', glow: 'shadow-slate-300/20', text: 'text-slate-800', height: 'h-32', label: '2nd' },
+  2: { ring: 'from-orange-300 to-orange-600', glow: 'shadow-orange-500/20', text: 'text-orange-600', height: 'h-28', label: '3rd' },
 };
 
 const Avatar = ({ name, size = 'w-12 h-12', ring }) => (
-  <div className={`${size} rounded-full p-[2px] bg-gradient-to-br ${ring || 'from-sky-500 to-indigo-600'}`}>
-    <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center font-bold text-white">
+  <div className={`${size} rounded-full p-[2px] bg-gradient-to-br ${ring || 'from-sky-500 to-blue-700'}`}>
+    <div className="w-full h-full rounded-full bg-white flex items-center justify-center font-bold text-slate-900">
       {name?.charAt(0).toUpperCase()}
     </div>
   </div>
@@ -52,15 +52,15 @@ const Leaderboard = () => {
         <Navbar />
         <div className="max-w-3xl mx-auto px-6 pt-10">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-semibold text-indigo-300 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-semibold text-blue-700 mb-4">
               <Trophy className="w-3.5 h-3.5" /> Top {leaders.length || 10} learners
             </div>
             <h1 className="text-4xl md:text-5xl font-bold font-display">
               Global <span className="brand-text">Leaderboard</span>
             </h1>
-            <p className="text-gray-400 mt-3">Earn XP by passing challenges and climb the ranks.</p>
+            <p className="text-slate-600 mt-3">Earn XP by passing challenges and climb the ranks.</p>
             {myIndex >= 0 && (
-              <p className="mt-3 text-sm text-sky-300">You are currently ranked <span className="font-bold">#{myIndex + 1}</span></p>
+              <p className="mt-3 text-sm text-blue-700">You are currently ranked <span className="font-bold">#{myIndex + 1}</span></p>
             )}
           </motion.div>
 
@@ -69,7 +69,7 @@ const Leaderboard = () => {
               {[0, 1, 2, 3].map((n) => <div key={n} className="skeleton h-16 rounded-2xl" />)}
             </div>
           ) : leaders.length === 0 ? (
-            <div className="glass rounded-2xl p-12 text-center text-gray-400">
+            <div className="glass rounded-2xl p-12 text-center text-slate-600">
               <Trophy className="w-10 h-10 mx-auto mb-3 text-slate-600" />
               No rankings yet. Be the first to earn XP!
             </div>
@@ -83,9 +83,9 @@ const Leaderboard = () => {
                   const isMe = p.id === user?.id;
                   return (
                     <motion.div key={p.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }} className="flex-1 max-w-[200px] flex flex-col items-center">
-                      {i === 0 && <Crown className="w-6 h-6 text-amber-300 mb-1" />}
+                      {i === 0 && <Crown className="w-6 h-6 text-amber-700 mb-1" />}
                       <Avatar name={p.name} size={i === 0 ? 'w-16 h-16' : 'w-14 h-14'} ring={s.ring} />
-                      <p className="mt-2 font-bold text-white truncate max-w-full">{p.name}{isMe && <span className="text-sky-400 text-xs ml-1">(you)</span>}</p>
+                      <p className="mt-2 font-bold text-slate-900 truncate max-w-full">{p.name}{isMe && <span className="text-blue-600 text-xs ml-1">(you)</span>}</p>
                       <p className={`text-sm font-bold flex items-center gap-1 ${s.text}`}><Zap className="w-3.5 h-3.5" />{p.xp.toLocaleString()} XP</p>
                       <div className={`mt-3 w-full ${s.height} rounded-t-2xl glass border-b-0 flex items-start justify-center pt-3 shadow-lg ${s.glow}`}>
                         <span className={`text-3xl font-bold font-display ${s.text}`}>{i + 1}</span>
@@ -107,17 +107,17 @@ const Leaderboard = () => {
                         initial={{ opacity: 0, x: -12 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 + idx * 0.04 }}
-                        className={`flex items-center justify-between px-5 py-4 border-b border-slate-700/40 last:border-0 transition-colors hover:bg-white/[0.03] ${isMe ? 'bg-indigo-500/10 border-l-2 border-l-sky-400' : ''}`}
+                        className={`flex items-center justify-between px-5 py-4 border-b border-slate-200 last:border-0 transition-colors hover:bg-slate-50 ${isMe ? 'bg-blue-50 border-l-2 border-l-sky-400' : ''}`}
                       >
                         <div className="flex items-center gap-4 min-w-0">
                           <span className="w-8 text-center font-bold text-slate-500">#{rank}</span>
                           <Avatar name={leader.name} size="w-10 h-10" />
                           <div className="min-w-0">
-                            <p className="font-semibold text-white truncate">{leader.name}{isMe && <span className="text-sky-400 text-xs ml-2">(you)</span>}</p>
-                            <p className="text-[11px] uppercase tracking-wider text-gray-500">{leader.role}</p>
+                            <p className="font-semibold text-slate-900 truncate">{leader.name}{isMe && <span className="text-blue-600 text-xs ml-2">(you)</span>}</p>
+                            <p className="text-[11px] uppercase tracking-wider text-slate-500">{leader.role}</p>
                           </div>
                         </div>
-                        <span className="text-amber-400 font-bold flex items-center gap-1.5"><Zap className="w-4 h-4" />{leader.xp.toLocaleString()} XP</span>
+                        <span className="text-amber-600 font-bold flex items-center gap-1.5"><Zap className="w-4 h-4" />{leader.xp.toLocaleString()} XP</span>
                       </motion.div>
                     );
                   })}

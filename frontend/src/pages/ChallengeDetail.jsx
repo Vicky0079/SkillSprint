@@ -217,16 +217,16 @@ const ChallengeDetail = () => {
 
   const difficultyStyle = (level) => {
     switch (level) {
-      case 'VERY BASIC': return 'text-sky-400 bg-sky-500/10 border-sky-500/20';
-      case 'EASY': return 'text-green-400 bg-green-500/10 border-green-500/20';
-      case 'NORMAL': return 'text-yellow-400 bg-yellow-500/10 border-yellow-500/20';
-      case 'HARD': return 'text-red-400 bg-red-500/10 border-red-500/20';
-      default: return 'text-slate-400 bg-slate-500/10 border-slate-500/20';
+      case 'VERY BASIC': return 'text-blue-600 bg-blue-50 border-blue-200';
+      case 'EASY': return 'text-emerald-600 bg-emerald-50 border-emerald-200';
+      case 'NORMAL': return 'text-amber-600 bg-amber-50 border-amber-200';
+      case 'HARD': return 'text-red-600 bg-red-50 border-red-200';
+      default: return 'text-slate-500 bg-slate-100 border-slate-200';
     }
   };
 
   if (loading) return <div className="min-h-screen cosmic-bg flex items-center justify-center"><div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div></div>;
-  if (!challenge) return <div className="min-h-screen cosmic-bg flex items-center justify-center"><Navbar /><p className="text-red-400 text-xl">Challenge not found</p></div>;
+  if (!challenge) return <div className="min-h-screen cosmic-bg flex items-center justify-center"><Navbar /><p className="text-red-600 text-xl">Challenge not found</p></div>;
 
   // Premium question and the student has no Premium
   if (challenge.premiumLocked || (challenge.isPremium && progress && !progress.unlockedIds.includes(challenge.id))) {
@@ -235,13 +235,13 @@ const ChallengeDetail = () => {
         <Starfield />
         <div className="relative z-10">
           <Navbar />
-          <div className="max-w-md mx-auto mt-32 glass rounded-2xl p-10 text-center border border-yellow-400/40">
-            <Crown className="w-14 h-14 text-yellow-400 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-2 font-display">Premium question</h2>
-            <p className="text-gray-400 text-sm mb-6">“{challenge.title}” is part of Interview Prep. Upgrade to Premium, or earn free Premium days, to open it.</p>
+          <div className="max-w-md mx-auto mt-32 glass rounded-2xl p-10 text-center border border-amber-200">
+            <Crown className="w-14 h-14 text-amber-600 mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-slate-900 mb-2 font-display">Premium question</h2>
+            <p className="text-slate-600 text-sm mb-6">“{challenge.title}” is part of Interview Prep. Upgrade to Premium, or earn free Premium days, to open it.</p>
             <div className="flex gap-3 justify-center">
               <button onClick={() => navigate('/premium')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900">Get Premium</button>
-              <button onClick={() => navigate('/earn')} className="px-6 py-2.5 rounded-xl font-bold text-sm glass border border-slate-600 text-white">Earn it free</button>
+              <button onClick={() => navigate('/earn')} className="px-6 py-2.5 rounded-xl font-bold text-sm glass border border-slate-300 text-slate-900">Earn it free</button>
             </div>
           </div>
         </div>
@@ -255,11 +255,11 @@ const ChallengeDetail = () => {
         <Starfield />
         <div className="relative z-10">
           <Navbar />
-          <div className="max-w-md mx-auto mt-32 glass rounded-2xl p-10 text-center border border-slate-700/50">
+          <div className="max-w-md mx-auto mt-32 glass rounded-2xl p-10 text-center border border-slate-200">
             <Lock className="w-14 h-14 text-slate-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-2 font-display">This step is locked</h2>
-            <p className="text-gray-400 text-sm mb-6">Finish the previous step on your roadmap (score {progress.passScore}+) to unlock “{challenge.title}”.</p>
-            <button onClick={() => navigate('/dashboard')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-purple-600 text-white">Back to Roadmap</button>
+            <h2 className="text-2xl font-bold text-slate-900 mb-2 font-display">This step is locked</h2>
+            <p className="text-slate-600 text-sm mb-6">Finish the previous step on your roadmap (score {progress.passScore}+) to unlock “{challenge.title}”.</p>
+            <button onClick={() => navigate('/dashboard')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-blue-700 text-white">Back to Roadmap</button>
           </div>
         </div>
       </div>
@@ -279,7 +279,7 @@ const ChallengeDetail = () => {
         <div className="flex-1 overflow-hidden max-w-[1600px] w-full mx-auto p-4 flex flex-col">
           
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
-            <button onClick={() => navigate(challenge.isPremium ? '/interview' : '/dashboard')} className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors group">
+            <button onClick={() => navigate(challenge.isPremium ? '/interview' : '/dashboard')} className="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors group">
               <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {challenge.isPremium ? 'Back to Interview Prep' : 'Back to Dashboard'}
             </button>
           </div>
@@ -288,14 +288,14 @@ const ChallengeDetail = () => {
             
             {/* Left Pane: Learn & Description */}
             <div className="lg:col-span-5 flex flex-col h-full min-h-0">
-              <div className="glass-strong rounded-2xl border border-slate-700/50 flex flex-col h-full overflow-hidden">
+              <div className="glass-strong rounded-2xl border border-slate-200 flex flex-col h-full overflow-hidden">
                 
                 {/* TABS */}
-                <div className="flex border-b border-slate-700/50 bg-slate-900/50 p-2 gap-2">
+                <div className="flex border-b border-slate-200 bg-slate-50 p-2 gap-2">
                   <button
                     onClick={() => setActiveTab('lesson')}
                     className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-                      activeTab === 'lesson' ? 'bg-blue-600/30 text-blue-400 border border-blue-500/30' : 'text-gray-400 hover:text-white'
+                      activeTab === 'lesson' ? 'bg-blue-100 text-blue-600 border border-blue-200' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <BookOpen className="w-4 h-4" /> Learn Concept
@@ -303,7 +303,7 @@ const ChallengeDetail = () => {
                   <button
                     onClick={() => setActiveTab('challenge')}
                     className={`flex-1 py-2 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 ${
-                      activeTab === 'challenge' ? 'bg-purple-600/30 text-purple-400 border border-purple-500/30' : 'text-gray-400 hover:text-white'
+                      activeTab === 'challenge' ? 'bg-blue-100 text-blue-600 border border-blue-200' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <Target className="w-4 h-4" /> The Challenge
@@ -313,11 +313,11 @@ const ChallengeDetail = () => {
                 <div className="p-6 flex-1 overflow-y-auto custom-scrollbar flex flex-col">
                   {/* TAB CONTENT */}
                   {activeTab === 'lesson' ? (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="prose prose-invert prose-sm max-w-none prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-slate-700">
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="prose  prose-sm max-w-none ">
                       {challenge.lesson ? (
                         <ReactMarkdown>{challenge.lesson}</ReactMarkdown>
                       ) : (
-                        <div className="text-center py-10 text-gray-500">
+                        <div className="text-center py-10 text-slate-500">
                           <BookOpen className="w-12 h-12 mx-auto mb-3 opacity-50" />
                           <p>No lesson available for this topic yet.</p>
                         </div>
@@ -326,34 +326,34 @@ const ChallengeDetail = () => {
                   ) : (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col h-full">
                       <div className="flex-shrink-0 mb-4">
-                        <div className="flex items-center gap-2 mb-2 text-xs font-bold text-gray-500 uppercase tracking-widest">
+                        <div className="flex items-center gap-2 mb-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
                           <span>Step {challenge.order}</span>
                           <span>•</span>
                           <span>{challenge.topic}</span>
                         </div>
-                        <h1 className="text-3xl font-bold text-white mb-2 font-display">{challenge.title}</h1>
+                        <h1 className="text-3xl font-bold text-slate-900 mb-2 font-display">{challenge.title}</h1>
                         <div className="flex flex-wrap gap-2 mb-6">
                           <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${difficultyStyle(challenge.difficulty)}`}>{challenge.difficulty}</span>
-                          <span className="px-3 py-1 rounded-full text-xs font-semibold border border-yellow-500/30 text-yellow-400 bg-yellow-500/10 flex items-center gap-1"><Zap className="w-3 h-3" /> {challenge.xpReward} XP</span>
+                          <span className="px-3 py-1 rounded-full text-xs font-semibold border border-amber-200 text-amber-600 bg-amber-50 flex items-center gap-1"><Zap className="w-3 h-3" /> {challenge.xpReward} XP</span>
                         </div>
                       </div>
 
-                      <div className="flex-1 text-gray-300 leading-relaxed text-sm">
+                      <div className="flex-1 text-slate-700 leading-relaxed text-sm">
                         <p className="whitespace-pre-line mb-8">{challenge.description}</p>
 
                         {/* Progressive Hints */}
                         <div className="mb-6">
                           <div className="flex items-center justify-between mb-3">
-                            <span className="flex items-center gap-2 text-sm font-bold text-yellow-400"><Lightbulb className="w-4 h-4" /> Hints ({hints.length}/3 used)</span>
+                            <span className="flex items-center gap-2 text-sm font-bold text-amber-600"><Lightbulb className="w-4 h-4" /> Hints ({hints.length}/3 used)</span>
                             {hints.length < 3 && (
-                              <button type="button" onClick={handleHint} disabled={hintLoading} className="text-xs font-bold px-3 py-1.5 rounded-lg bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 hover:bg-yellow-500/20 transition-all disabled:opacity-50">
+                              <button type="button" onClick={handleHint} disabled={hintLoading} className="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-600 border border-amber-200 hover:bg-amber-100 transition-all disabled:opacity-50">
                                 {hintLoading ? 'Thinking…' : hints.length === 0 ? 'Give me a hint' : 'I need a bigger hint'}
                               </button>
                             )}
                           </div>
                           {hints.map((h, i) => (
-                            <div key={i} className="mb-2 p-3 rounded-xl bg-yellow-500/5 border border-yellow-500/20 text-sm text-gray-300 prose prose-invert prose-sm max-w-none">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-yellow-500/80 not-prose block mb-1">Hint {i + 1}</span>
+                            <div key={i} className="mb-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm text-slate-700 prose  prose-sm max-w-none">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 not-prose block mb-1">Hint {i + 1}</span>
                               <ReactMarkdown>{h}</ReactMarkdown>
                             </div>
                           ))}
@@ -361,18 +361,18 @@ const ChallengeDetail = () => {
 
                         {/* View Solution Button */}
                         {challenge.solution && (
-                          <div className="mt-auto pt-6 border-t border-slate-700/50">
+                          <div className="mt-auto pt-6 border-t border-slate-200">
                             <button 
                               onClick={() => setShowSolution(!showSolution)}
-                              className="flex items-center gap-2 text-sm font-bold text-sky-400 hover:text-sky-300 transition-colors bg-sky-500/10 px-4 py-2 rounded-lg border border-sky-500/20"
+                              className="flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors bg-blue-50 px-4 py-2 rounded-lg border border-blue-200"
                             >
                               <FileCode className="w-4 h-4" />
                               {showSolution ? 'Hide Solution' : 'View Solution & Dry Run'}
                             </button>
                             <AnimatePresence>
                               {showSolution && (
-                                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-4 p-4 rounded-xl bg-slate-900/80 border border-slate-700 overflow-hidden">
-                                  <div className="prose prose-invert prose-sm max-w-none prose-pre:bg-[#0d1117] prose-pre:border prose-pre:border-slate-700">
+                                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-4 p-4 rounded-xl bg-white/90 border border-slate-200 overflow-hidden">
+                                  <div className="prose  prose-sm max-w-none ">
                                     <ReactMarkdown>{challenge.solution}</ReactMarkdown>
                                   </div>
                                 </motion.div>
@@ -389,34 +389,34 @@ const ChallengeDetail = () => {
 
             {/* Right Pane: Editor */}
             <div className="lg:col-span-7 flex flex-col h-full min-h-0">
-              <div className="flex-1 glass rounded-2xl border border-slate-700/50 flex flex-col overflow-hidden shadow-2xl relative">
+              <div className="flex-1 glass rounded-2xl border border-slate-200 flex flex-col overflow-hidden shadow-2xl relative">
                 
-                <div className="bg-slate-900/90 px-4 py-3 border-b border-slate-700/50 flex items-center justify-between flex-shrink-0">
+                <div className="bg-white/90 px-4 py-3 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
                     <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                     <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
                   </div>
-                  <div className="flex items-center gap-2 bg-slate-800 px-3 py-1 rounded-md border border-slate-700 text-xs text-gray-400">
+                  <div className="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-md border border-slate-200 text-xs text-slate-600">
                     <FileCode className="w-3 h-3" /> solution{language.ext}
                   </div>
-                  <select value={language.id} onChange={(e) => setLanguage(LANGUAGES.find(l => l.id === e.target.value))} className="bg-slate-800 border border-slate-700 text-xs text-gray-300 py-1.5 pl-3 pr-8 rounded-md cursor-pointer hover:bg-slate-700 focus:outline-none">
+                  <select value={language.id} onChange={(e) => setLanguage(LANGUAGES.find(l => l.id === e.target.value))} className="bg-slate-100 border border-slate-200 text-xs text-slate-700 py-1.5 pl-3 pr-8 rounded-md cursor-pointer hover:bg-slate-200 focus:outline-none">
                     {LANGUAGES.map(lang => <option key={lang.id} value={lang.id}>{lang.label}</option>)}
                   </select>
                 </div>
 
                 <div className="flex-1 flex flex-col min-h-0 relative">
                   <form onSubmit={handleSubmit} className="flex-1 flex flex-col min-h-0">
-                    <div className="flex-1 relative bg-[#0d1117] overflow-hidden">
-                      <Editor height="100%" language={language.monacoLang} theme="vs-dark" value={content} onChange={(val) => setContent(val || '')} options={{ minimap: { enabled: false }, fontSize: 14, fontFamily: "'Fira Code', monospace", lineHeight: 1.6, padding: { top: 16 }, scrollBeyondLastLine: false, formatOnPaste: true }} />
+                    <div className="flex-1 relative bg-white overflow-hidden">
+                      <Editor height="100%" language={language.monacoLang} theme="light" value={content} onChange={(val) => setContent(val || '')} options={{ minimap: { enabled: false }, fontSize: 14, fontFamily: "'Fira Code', monospace", lineHeight: 1.6, padding: { top: 16 }, scrollBeyondLastLine: false, formatOnPaste: true }} />
                     </div>
 
                     {!submission && (
-                      <div className="bg-slate-900/90 px-4 py-3 border-t border-slate-700/50 flex items-center justify-between flex-shrink-0">
-                        <button type="button" onClick={handleRunTests} disabled={isRunningTests} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${isRunningTests ? 'bg-slate-800 text-gray-500' : 'bg-slate-800 hover:bg-slate-700 text-gray-300'}`}>
-                          {isRunningTests ? <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Play className="w-3 h-3" />} Run Tests
+                      <div className="bg-white/90 px-4 py-3 border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+                        <button type="button" onClick={handleRunTests} disabled={isRunningTests} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${isRunningTests ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}`}>
+                          {isRunningTests ? <div className="w-3 h-3 border-2 border-slate-300 border-t-slate-700 rounded-full animate-spin" /> : <Play className="w-3 h-3" />} Run Tests
                         </button>
-                        <button type="submit" disabled={submitting} className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${submitting ? 'bg-slate-700 text-gray-400' : 'bg-blue-600 hover:bg-blue-500 text-white glow-blue'}`}>
+                        <button type="submit" disabled={submitting} className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${submitting ? 'bg-slate-200 text-slate-600' : 'bg-blue-600 hover:bg-blue-500 text-white glow-blue'}`}>
                           {submitting ? 'Evaluating...' : 'Submit Solution'}
                           {!submitting && <Send className="w-4 h-4" />}
                         </button>
@@ -426,28 +426,28 @@ const ChallengeDetail = () => {
 
                   <AnimatePresence>
                     {showTestPanel && (
-                      <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} className="absolute bottom-0 left-0 right-0 h-64 bg-slate-900 border-t border-slate-700/80 shadow-2xl z-30 flex flex-col">
-                        <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-950/50">
-                          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Test Results</span>
-                          <button onClick={() => setShowTestPanel(false)} className="text-gray-500 hover:text-white p-1"><X className="w-4 h-4" /></button>
+                      <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} className="absolute bottom-0 left-0 right-0 h-64 bg-white border-t border-slate-200 shadow-2xl z-30 flex flex-col">
+                        <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 bg-slate-50">
+                          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Test Results</span>
+                          <button onClick={() => setShowTestPanel(false)} className="text-slate-500 hover:text-slate-900 p-1"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
                           {isRunningTests ? (
-                            <div className="h-full flex flex-col items-center justify-center text-gray-400"><div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mb-2" /><p className="text-xs">Executing...</p></div>
+                            <div className="h-full flex flex-col items-center justify-center text-slate-600"><div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mb-2" /><p className="text-xs">Executing...</p></div>
                           ) : (
                             testResults.map((result, index) => (
-                              <div key={result.id} className={`border rounded-lg p-3 ${result.passed ? 'bg-slate-800/40 border-slate-700/50' : 'bg-red-500/10 border-red-500/30'}`}>
+                              <div key={result.id} className={`border rounded-lg p-3 ${result.passed ? 'bg-slate-50 border-slate-200' : 'bg-red-50 border-red-200'}`}>
                                 <div className="flex items-center gap-2 mb-2">
-                                  {result.passed ? <CheckCircle2 className="w-4 h-4 text-green-500" /> : <AlertCircle className="w-4 h-4 text-red-500" />}
-                                  <span className={`text-xs font-bold ${result.passed ? 'text-green-400' : 'text-red-400'}`}>Test Case {index + 1}</span>
+                                  {result.passed ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <AlertCircle className="w-4 h-4 text-red-600" />}
+                                  <span className={`text-xs font-bold ${result.passed ? 'text-emerald-600' : 'text-red-600'}`}>Test Case {index + 1}</span>
                                 </div>
                                 {result.error ? (
-                                  <div className="text-xs font-mono text-red-400 bg-red-950/30 p-2 rounded mt-2 whitespace-pre-wrap">{result.error}</div>
+                                  <div className="text-xs font-mono text-red-600 bg-red-50 p-2 rounded mt-2 whitespace-pre-wrap">{result.error}</div>
                                 ) : (
                                   <div className="grid grid-cols-3 gap-4 text-xs font-mono mt-3">
-                                    <div><span className="text-gray-500 block mb-1">Input:</span><code className="text-gray-300 bg-slate-950/50 px-2 py-1 rounded block truncate">{result.input}</code></div>
-                                    <div><span className="text-gray-500 block mb-1">Expected:</span><code className="text-gray-300 bg-slate-950/50 px-2 py-1 rounded block truncate">{result.expected}</code></div>
-                                    <div><span className="text-gray-500 block mb-1">Actual:</span><code className={`bg-slate-950/50 px-2 py-1 rounded block truncate ${result.passed ? 'text-green-400' : 'text-red-400'}`}>{result.actual}</code></div>
+                                    <div><span className="text-slate-500 block mb-1">Input:</span><code className="text-slate-700 bg-slate-50 px-2 py-1 rounded block truncate">{result.input}</code></div>
+                                    <div><span className="text-slate-500 block mb-1">Expected:</span><code className="text-slate-700 bg-slate-50 px-2 py-1 rounded block truncate">{result.expected}</code></div>
+                                    <div><span className="text-slate-500 block mb-1">Actual:</span><code className={`bg-slate-50 px-2 py-1 rounded block truncate ${result.passed ? 'text-emerald-600' : 'text-red-600'}`}>{result.actual}</code></div>
                                   </div>
                                 )}
                               </div>
@@ -461,27 +461,27 @@ const ChallengeDetail = () => {
 
                 <AnimatePresence>
                   {pending && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-[#0d1117]/95 z-40 flex flex-col items-center justify-center p-8 text-center">
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-white/95 z-40 flex flex-col items-center justify-center p-8 text-center">
                       {pending.failed ? (
                         <>
-                          <AlertCircle className="w-12 h-12 text-red-400 mb-4" />
-                          <h3 className="text-xl font-bold text-white mb-2">AI reviewer is unavailable</h3>
-                          <p className="text-sm text-gray-400 max-w-md mb-6">Gemini could not review your code right now. You can get an instant provisional grade from automated tests, or go back and submit again later.</p>
+                          <AlertCircle className="w-12 h-12 text-red-600 mb-4" />
+                          <h3 className="text-xl font-bold text-slate-900 mb-2">AI reviewer is unavailable</h3>
+                          <p className="text-sm text-slate-600 max-w-md mb-6">Gemini could not review your code right now. You can get an instant provisional grade from automated tests, or go back and submit again later.</p>
                         </>
                       ) : (
                         <>
-                          <div className="w-14 h-14 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mb-5" />
-                          <h3 className="text-xl font-bold text-white mb-2">Gemini is reviewing your code…</h3>
-                          <p className="text-sm text-gray-400 mb-1">Waiting {waitSeconds}s — the AI server may be busy, hang tight for the full review.</p>
-                          <p className="text-xs text-gray-500 max-w-md mb-6">In a hurry? Skip for an instant score from automated tests only. It's provisional: 100 if all tests pass, 50 if any fail, 0 if empty.</p>
+                          <div className="w-14 h-14 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-5" />
+                          <h3 className="text-xl font-bold text-slate-900 mb-2">Gemini is reviewing your code…</h3>
+                          <p className="text-sm text-slate-600 mb-1">Waiting {waitSeconds}s — the AI server may be busy, hang tight for the full review.</p>
+                          <p className="text-xs text-slate-500 max-w-md mb-6">In a hurry? Skip for an instant score from automated tests only. It's provisional: 100 if all tests pass, 50 if any fail, 0 if empty.</p>
                         </>
                       )}
                       <div className="flex items-center gap-3">
-                        <button type="button" onClick={handleSkipWaiting} disabled={skipping} className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 hover:bg-yellow-500/20 transition-all disabled:opacity-50">
+                        <button type="button" onClick={handleSkipWaiting} disabled={skipping} className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-amber-50 text-amber-600 border border-amber-200 hover:bg-amber-100 transition-all disabled:opacity-50">
                           <Zap className="w-4 h-4" /> {skipping ? 'Grading…' : 'Skip & get instant score'}
                         </button>
                         {pending.failed && (
-                          <button type="button" onClick={() => { setPending(null); setSubmitting(false); }} className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-slate-800 text-gray-300 hover:bg-slate-700 transition-all">Back to editor</button>
+                          <button type="button" onClick={() => { setPending(null); setSubmitting(false); }} className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Back to editor</button>
                         )}
                       </div>
                     </motion.div>
@@ -490,21 +490,21 @@ const ChallengeDetail = () => {
 
                 <AnimatePresence>
                   {submission && (
-                    <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} className="absolute inset-0 bg-[#0d1117] z-40 flex flex-col p-6 overflow-y-auto">
+                    <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} className="absolute inset-0 bg-slate-50 z-40 flex flex-col p-6 overflow-y-auto">
                       <div className="flex justify-between items-center mb-6 flex-shrink-0">
-                        <h3 className="text-xl font-bold text-white flex items-center gap-2"><CheckCircle2 className="w-6 h-6 text-green-400" /> Evaluation Complete</h3>
-                        <button onClick={() => setSubmission(null)} className="p-2 hover:bg-slate-800 rounded-lg text-gray-400"><X className="w-5 h-5" /></button>
+                        <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2"><CheckCircle2 className="w-6 h-6 text-emerald-600" /> Evaluation Complete</h3>
+                        <button onClick={() => setSubmission(null)} className="p-2 hover:bg-slate-100 rounded-lg text-slate-600"><X className="w-5 h-5" /></button>
                       </div>
                       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 min-h-0">
-                        <div className="bg-slate-900/80 rounded-2xl border border-slate-700/50 p-6 flex flex-col items-center justify-center text-center">
-                          <span className="text-sm text-gray-400 uppercase tracking-widest font-bold mb-4">{submission.status === 'LOCAL_GRADED' ? 'Instant Score (Provisional)' : 'AI Score'}</span>
-                          <div className="text-6xl font-black text-white">{submission.score}<span className="text-lg text-gray-500">/100</span></div>
-                          <div className="mt-6 px-4 py-2 bg-yellow-500/10 border border-yellow-500/30 rounded-xl flex items-center gap-2">
-                            <Zap className="w-4 h-4 text-yellow-400" /><span className="text-yellow-400 font-bold text-xl">+{submission.xpEarned} XP</span>
+                        <div className="bg-white/90 rounded-2xl border border-slate-200 p-6 flex flex-col items-center justify-center text-center">
+                          <span className="text-sm text-slate-600 uppercase tracking-widest font-bold mb-4">{submission.status === 'LOCAL_GRADED' ? 'Instant Score (Provisional)' : 'AI Score'}</span>
+                          <div className="text-6xl font-black text-slate-900">{submission.score}<span className="text-lg text-slate-500">/100</span></div>
+                          <div className="mt-6 px-4 py-2 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-amber-600" /><span className="text-amber-600 font-bold text-xl">+{submission.xpEarned} XP</span>
                           </div>
                           {submission.score >= passScore ? (
                             nextChallenge ? (
-                              <button type="button" onClick={() => navigate(`/challenge/${nextChallenge.id}`)} className="mt-6 flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white transition-all">
+                              <button type="button" onClick={() => navigate(`/challenge/${nextChallenge.id}`)} className="mt-6 flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white transition-all">
                                 Next step: {nextChallenge.title} <ArrowRight className="w-4 h-4" />
                               </button>
                             ) : (
@@ -512,14 +512,14 @@ const ChallengeDetail = () => {
                             )
                           ) : (
                             <div className="mt-6 text-center">
-                              <p className="text-xs text-gray-400 mb-3">Score {passScore}+ to unlock the next step.</p>
-                              <button type="button" onClick={() => setSubmission(null)} className="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-gray-200 transition-all">Try again</button>
+                              <p className="text-xs text-slate-600 mb-3">Score {passScore}+ to unlock the next step.</p>
+                              <button type="button" onClick={() => setSubmission(null)} className="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all">Try again</button>
                             </div>
                           )}
                         </div>
-                        <div className="bg-slate-900/80 rounded-2xl border border-slate-700/50 p-6 flex flex-col min-h-0">
-                          <h4 className="flex items-center gap-2 text-sm font-bold text-gray-300 uppercase tracking-wider mb-4 border-b border-slate-700/50 pb-3 flex-shrink-0"><Sparkles className="w-4 h-4 text-purple-400" /> Detailed Feedback</h4>
-                          <div className="flex-1 text-sm text-gray-300 leading-relaxed overflow-y-auto custom-scrollbar pr-2 prose prose-invert max-w-none">
+                        <div className="bg-white/90 rounded-2xl border border-slate-200 p-6 flex flex-col min-h-0">
+                          <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 uppercase tracking-wider mb-4 border-b border-slate-200 pb-3 flex-shrink-0"><Sparkles className="w-4 h-4 text-blue-600" /> Detailed Feedback</h4>
+                          <div className="flex-1 text-sm text-slate-700 leading-relaxed overflow-y-auto custom-scrollbar pr-2 prose  max-w-none">
                             <ReactMarkdown>{submission.feedback}</ReactMarkdown>
                           </div>
                         </div>

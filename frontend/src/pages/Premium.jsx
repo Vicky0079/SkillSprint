@@ -54,30 +54,30 @@ const Premium = () => {
         <Navbar />
         <div className="max-w-5xl mx-auto p-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400 via-orange-500 to-indigo-500 mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 mb-4">
               <Crown className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-5xl font-bold font-display mb-3">Go <span className="gradient-text">Premium</span></h1>
-            <p className="text-gray-400 text-lg">Practise the kind of questions real companies ask, once you are ready for them.</p>
+            <p className="text-slate-600 text-lg">Practise the kind of questions real companies ask, once you are ready for them.</p>
           </motion.div>
 
           {user?.isPremium && (
-            <div className="glass rounded-2xl border border-green-500/40 p-5 mb-8 flex items-center gap-3">
-              <Check className="w-6 h-6 text-green-400 flex-shrink-0" />
-              <p className="text-gray-200">
-                Your Premium is <span className="font-bold text-green-400">active</span>
+            <div className="glass rounded-2xl border border-emerald-200 p-5 mb-8 flex items-center gap-3">
+              <Check className="w-6 h-6 text-emerald-600 flex-shrink-0" />
+              <p className="text-slate-800">
+                Your Premium is <span className="font-bold text-emerald-600">active</span>
                 {user.role !== 'ADMIN' && user.premiumUntil ? <> until <span className="font-bold">{formatDate(user.premiumUntil)}</span>. Buying again adds time on top.</> : '.'}
               </p>
-              <Link to="/interview" className="ml-auto px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-600 to-purple-600 text-white whitespace-nowrap">Open Interview Prep</Link>
+              <Link to="/interview" className="ml-auto px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-600 to-blue-700 text-white whitespace-nowrap">Open Interview Prep</Link>
             </div>
           )}
 
-          <div className="glass rounded-2xl border border-slate-700/50 p-6 mb-8">
+          <div className="glass rounded-2xl border border-slate-200 p-6 mb-8">
             <h2 className="text-xl font-bold font-display mb-4">What you get</h2>
             <ul className="grid md:grid-cols-2 gap-4">
               {features.map((f) => (
-                <li key={f.text} className="flex items-start gap-3 text-gray-300 text-sm">
-                  <span className="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center flex-shrink-0"><f.icon className="w-4 h-4 text-purple-300" /></span>
+                <li key={f.text} className="flex items-start gap-3 text-slate-700 text-sm">
+                  <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center flex-shrink-0"><f.icon className="w-4 h-4 text-blue-700" /></span>
                   <span className="pt-1.5">{f.text}</span>
                 </li>
               ))}
@@ -88,15 +88,15 @@ const Premium = () => {
             {plans.map((plan) => {
               const best = plan.id === 'YEARLY';
               return (
-                <div key={plan.id} className={`relative glass rounded-2xl p-7 border ${best ? 'border-yellow-400/60' : 'border-slate-700/50'}`}>
+                <div key={plan.id} className={`relative glass rounded-2xl p-7 border ${best ? 'border-amber-200' : 'border-slate-200'}`}>
                   {plan.badge && <span className="absolute -top-3 right-6 text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-900">{plan.badge}</span>}
-                  <p className="text-sm text-gray-400 uppercase tracking-wider mb-2">{plan.label}</p>
+                  <p className="text-sm text-slate-600 uppercase tracking-wider mb-2">{plan.label}</p>
                   <p className="text-5xl font-bold font-display mb-1">₹{plan.priceInr.toLocaleString('en-IN')}</p>
-                  <p className="text-sm text-gray-500 mb-6">{plan.id === 'YEARLY' ? `about ₹${plan.perMonthInr} per month, billed once a year` : 'billed once, no auto-renewal'}</p>
+                  <p className="text-sm text-slate-500 mb-6">{plan.id === 'YEARLY' ? `about ₹${plan.perMonthInr} per month, billed once a year` : 'billed once, no auto-renewal'}</p>
                   <button
                     onClick={() => buy(plan.id)}
                     disabled={!!buying}
-                    className={`w-full py-3 rounded-xl font-bold transition-all disabled:opacity-60 ${best ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 hover:from-yellow-400 hover:to-orange-400' : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white'}`}
+                    className={`w-full py-3 rounded-xl font-bold transition-all disabled:opacity-60 ${best ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 hover:from-yellow-400 hover:to-orange-400' : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white'}`}
                   >
                     {buying === plan.id ? 'Processing...' : user?.isPremium ? `Add ${plan.label.toLowerCase()} time` : `Get ${plan.label}`}
                   </button>
@@ -106,19 +106,19 @@ const Premium = () => {
           </div>
 
           {testMode && (
-            <div className="flex items-start gap-3 text-sm text-yellow-300/90 bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 mb-6">
+            <div className="flex items-start gap-3 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
               <ShieldCheck className="w-5 h-5 flex-shrink-0 mt-0.5" />
               <p><span className="font-bold">Test mode:</span> no real money is charged. Pressing a button switches Premium on so you can try the whole flow.</p>
             </div>
           )}
 
-          <div className="glass rounded-2xl border border-purple-500/30 p-6 flex flex-col md:flex-row md:items-center gap-4">
-            <Gift className="w-8 h-8 text-indigo-400 flex-shrink-0" />
+          <div className="glass rounded-2xl border border-blue-200 p-6 flex flex-col md:flex-row md:items-center gap-4">
+            <Gift className="w-8 h-8 text-blue-600 flex-shrink-0" />
             <div className="flex-1">
               <h3 className="font-bold font-display text-lg">Prefer to earn it for free?</h3>
-              <p className="text-sm text-gray-400">Invite friends or finish in the weekly top 3 to win free Premium days.</p>
+              <p className="text-sm text-slate-600">Invite friends or finish in the weekly top 3 to win free Premium days.</p>
             </div>
-            <Link to="/earn" className="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600/30 border border-indigo-500/40 text-white hover:bg-indigo-600/50 transition-all text-center">See how</Link>
+            <Link to="/earn" className="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 transition-all text-center">See how</Link>
           </div>
         </div>
       </div>

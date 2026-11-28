@@ -46,7 +46,7 @@ const AITutor = ({ challengeDescription, userCode }) => {
       {/* Floating Button */}
       <motion.button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center shadow-lg shadow-purple-500/30 hover:scale-110 transition-transform z-50 glow-purple"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/20 hover:scale-110 transition-transform z-50 glow-purple"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         whileHover={{ scale: 1.1 }}
@@ -61,22 +61,22 @@ const AITutor = ({ challengeDescription, userCode }) => {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="fixed bottom-24 right-6 w-96 h-[500px] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden"
+            className="fixed bottom-24 right-6 w-96 h-[500px] bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-slate-800 p-4 border-b border-slate-700 flex justify-between items-center">
+            <div className="bg-slate-100 p-4 border-b border-slate-200 flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
                   <Bot className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-sm">AI Tutor</h3>
-                  <p className="text-green-400 text-xs flex items-center gap-1">
+                  <h3 className="text-slate-900 font-bold text-sm">AI Tutor</h3>
+                  <p className="text-emerald-600 text-xs flex items-center gap-1">
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Online
                   </p>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white transition-colors">
+              <button onClick={() => setIsOpen(false)} className="text-slate-600 hover:text-slate-900 transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -86,16 +86,16 @@ const AITutor = ({ challengeDescription, userCode }) => {
               {messages.map((msg, index) => (
                 <div key={index} className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   {msg.role === 'ai' && (
-                    <div className="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center flex-shrink-0 mt-1">
+                    <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-1">
                       <Bot className="w-4 h-4 text-white" />
                     </div>
                   )}
                   <div className={`p-3 rounded-xl max-w-[80%] text-sm ${
                     msg.role === 'user' 
                       ? 'bg-blue-600 text-white rounded-tr-none' 
-                      : 'bg-slate-800 text-gray-200 rounded-tl-none border border-slate-700'
+                      : 'bg-slate-100 text-slate-800 rounded-tl-none border border-slate-200'
                   }`}>
-                    <div className="prose prose-invert prose-sm max-w-none prose-p:leading-snug">
+                    <div className="prose  prose-sm max-w-none prose-p:leading-snug">
                       <ReactMarkdown>{msg.text}</ReactMarkdown>
                     </div>
                   </div>
@@ -103,13 +103,13 @@ const AITutor = ({ challengeDescription, userCode }) => {
               ))}
               {isLoading && (
                 <div className="flex gap-2 justify-start">
-                  <div className="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center flex-shrink-0 mt-1">
+                  <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 mt-1">
                     <Bot className="w-4 h-4 text-white" />
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-800 border border-slate-700 flex gap-1 items-center">
-                    <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></span>
-                    <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
-                    <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
+                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex gap-1 items-center">
+                    <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
+                    <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
+                    <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
                   </div>
                 </div>
               )}
@@ -117,13 +117,13 @@ const AITutor = ({ challengeDescription, userCode }) => {
             </div>
 
             {/* Input Area */}
-            <form onSubmit={handleSend} className="p-3 bg-slate-800 border-t border-slate-700 flex gap-2">
+            <form onSubmit={handleSend} className="p-3 bg-slate-100 border-t border-slate-200 flex gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask for a hint..."
-                className="flex-1 bg-slate-900 text-white text-sm px-4 py-2 rounded-xl border border-slate-700 focus:outline-none focus:border-purple-500"
+                className="flex-1 bg-white text-slate-900 text-sm px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-400"
                 disabled={isLoading}
               />
               <button 
