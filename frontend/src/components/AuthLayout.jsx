@@ -33,7 +33,7 @@ const AuthLayout = ({ children }) => (
       </div>
 
       {/* Mini roadmap preview */}
-      <div className="relative z-10 bg-white rounded-2xl p-5 text-slate-900 shadow-xl max-w-md">
+      <div className="tall-only relative z-10 bg-white rounded-2xl p-5 text-slate-900 shadow-xl max-w-md">
         <div className="flex items-center justify-between mb-3">
           <p className="font-bold text-sm">Your roadmap</p>
           <p className="text-xs text-slate-500">1 of 21 steps</p>

@@ -59,7 +59,7 @@ const Navbar = () => {
                 <Crown className="w-4 h-4" /> Premium
               </Link>
             ) : (
-              <Link to="/premium" className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 text-xs font-bold hover:from-amber-300 hover:to-amber-400 transition-colors">
+              <Link to="/premium" className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold transition-colors">
                 <Crown className="w-4 h-4" /> Upgrade
               </Link>
             )

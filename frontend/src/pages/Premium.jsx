@@ -57,7 +57,7 @@ const Premium = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 mb-4">
               <Crown className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-5xl font-bold font-display mb-3">Go <span className="gradient-text">Premium</span></h1>
+            <h1 className="text-5xl font-bold font-display mb-3">Go Premium</h1>
             <p className="text-slate-600 text-lg">Practise the kind of questions real companies ask, once you are ready for them.</p>
           </motion.div>
 
@@ -68,7 +68,7 @@ const Premium = () => {
                 Your Premium is <span className="font-bold text-emerald-600">active</span>
                 {user.role !== 'ADMIN' && user.premiumUntil ? <> until <span className="font-bold">{formatDate(user.premiumUntil)}</span>. Buying again adds time on top.</> : '.'}
               </p>
-              <Link to="/interview" className="ml-auto px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-600 to-blue-700 text-white whitespace-nowrap">Open Interview Prep</Link>
+              <Link to="/interview" className="ml-auto px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white whitespace-nowrap">Open Interview Prep</Link>
             </div>
           )}
 
@@ -88,15 +88,15 @@ const Premium = () => {
             {plans.map((plan) => {
               const best = plan.id === 'YEARLY';
               return (
-                <div key={plan.id} className={`relative glass rounded-2xl p-7 border ${best ? 'border-amber-200' : 'border-slate-200'}`}>
-                  {plan.badge && <span className="absolute -top-3 right-6 text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-900">{plan.badge}</span>}
+                <div key={plan.id} className={`relative glass rounded-2xl p-7 border ${best ? 'border-amber-300 ring-1 ring-amber-300' : 'border-slate-200'}`}>
+                  {plan.badge && <span className="absolute -top-3 right-6 text-xs font-bold px-3 py-1 rounded-full bg-amber-400 text-slate-900">{plan.badge}</span>}
                   <p className="text-sm text-slate-600 uppercase tracking-wider mb-2">{plan.label}</p>
                   <p className="text-5xl font-bold font-display mb-1">₹{plan.priceInr.toLocaleString('en-IN')}</p>
                   <p className="text-sm text-slate-500 mb-6">{plan.id === 'YEARLY' ? `about ₹${plan.perMonthInr} per month, billed once a year` : 'billed once, no auto-renewal'}</p>
                   <button
                     onClick={() => buy(plan.id)}
                     disabled={!!buying}
-                    className={`w-full py-3 rounded-xl font-bold transition-all disabled:opacity-60 ${best ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 hover:from-yellow-400 hover:to-orange-400' : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white'}`}
+                    className={`w-full py-3 rounded-xl font-bold transition-all disabled:opacity-60 ${best ? 'bg-amber-400 hover:bg-amber-500 text-slate-900' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}
                   >
                     {buying === plan.id ? 'Processing...' : user?.isPremium ? `Add ${plan.label.toLowerCase()} time` : `Get ${plan.label}`}
                   </button>

@@ -38,7 +38,7 @@ const Earn = () => {
         <div className="max-w-5xl mx-auto p-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
             <h1 className="text-4xl md:text-5xl font-bold font-display mb-2 flex items-center gap-3">
-              <Gift className="w-10 h-10 text-blue-600" /> Earn <span className="gradient-text">Free Premium</span>
+              <Gift className="w-10 h-10 text-blue-600" /> Earn Free Premium
             </h1>
             <p className="text-slate-600">Two ways to unlock Interview Prep without paying.</p>
           </motion.div>

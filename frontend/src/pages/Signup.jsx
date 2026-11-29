@@ -2,7 +2,7 @@ import { useState, useContext } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import AuthLayout from '../components/AuthLayout';
-import { Mail, Lock, User, GraduationCap, Building2, Gift, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Mail, Lock, User, GraduationCap, Building2, Gift, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const ROLES = [
@@ -15,6 +15,7 @@ const Signup = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'STUDENT', referralCode: (searchParams.get('ref') || '').toUpperCase() });
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const { register } = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -22,13 +23,14 @@ const Signup = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     setSubmitting(true);
     try {
       await register(formData.name, formData.email, formData.password, formData.role, formData.referralCode);
       toast.success('Account created. Welcome to SkillSprint!');
       navigate('/dashboard');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Sign up failed. Please try again.');
+      setError(err.response?.data?.message || 'Sign up failed. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -123,6 +125,12 @@ const Signup = () => {
               />
             </div>
             <p className="text-xs text-slate-500 mt-1.5">Got a code from a friend? You both get free Premium days.</p>
+          </div>
+        )}
+
+        {error && (
+          <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" /> <span>{error}</span>
           </div>
         )}
 

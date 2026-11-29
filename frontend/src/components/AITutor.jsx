@@ -46,7 +46,7 @@ const AITutor = ({ challengeDescription, userCode }) => {
       {/* Floating Button */}
       <motion.button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/20 hover:scale-110 transition-transform z-50 glow-purple"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/20 hover:scale-110 transition-transform z-50 glow-purple"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         whileHover={{ scale: 1.1 }}
@@ -66,7 +66,7 @@ const AITutor = ({ challengeDescription, userCode }) => {
             {/* Header */}
             <div className="bg-slate-100 p-4 border-b border-slate-200 flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center">
                   <Bot className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -129,7 +129,7 @@ const AITutor = ({ challengeDescription, userCode }) => {
               <button 
                 type="submit" 
                 disabled={isLoading || !input.trim()}
-                className="p-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 rounded-xl transition-colors"
+                className="p-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-xl transition-colors"
               >
                 <Send className="w-4 h-4 text-white" />
               </button>

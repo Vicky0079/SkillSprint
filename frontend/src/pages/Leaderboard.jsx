@@ -7,9 +7,9 @@ import Starfield from '../components/Starfield';
 import { AuthContext } from '../context/AuthContext';
 
 const PODIUM = {
-  0: { ring: 'from-amber-300 to-amber-500', glow: 'shadow-amber-500/30', text: 'text-amber-700', height: 'h-40', label: '1st' },
-  1: { ring: 'from-slate-200 to-slate-400', glow: 'shadow-slate-300/20', text: 'text-slate-800', height: 'h-32', label: '2nd' },
-  2: { ring: 'from-orange-300 to-orange-600', glow: 'shadow-orange-500/20', text: 'text-orange-600', height: 'h-28', label: '3rd' },
+  0: { ring: 'from-amber-300 to-amber-500', glow: 'shadow-amber-500/30', text: 'text-amber-700', height: 'h-40', block: 'bg-amber-50 border-amber-200', label: '1st' },
+  1: { ring: 'from-slate-200 to-slate-400', glow: 'shadow-slate-300/20', text: 'text-slate-700', height: 'h-32', block: 'bg-slate-100 border-slate-200', label: '2nd' },
+  2: { ring: 'from-orange-300 to-orange-600', glow: 'shadow-orange-500/20', text: 'text-orange-700', height: 'h-28', block: 'bg-orange-50 border-orange-200', label: '3rd' },
 };
 
 const Avatar = ({ name, size = 'w-12 h-12', ring }) => (
@@ -52,11 +52,8 @@ const Leaderboard = () => {
         <Navbar />
         <div className="max-w-3xl mx-auto px-6 pt-10">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-semibold text-blue-700 mb-4">
-              <Trophy className="w-3.5 h-3.5" /> Top {leaders.length || 10} learners
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold font-display">
-              Global <span className="brand-text">Leaderboard</span>
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+              Global Leaderboard
             </h1>
             <p className="text-slate-600 mt-3">Earn XP by passing challenges and climb the ranks.</p>
             {myIndex >= 0 && (
@@ -87,7 +84,7 @@ const Leaderboard = () => {
                       <Avatar name={p.name} size={i === 0 ? 'w-16 h-16' : 'w-14 h-14'} ring={s.ring} />
                       <p className="mt-2 font-bold text-slate-900 truncate max-w-full">{p.name}{isMe && <span className="text-blue-600 text-xs ml-1">(you)</span>}</p>
                       <p className={`text-sm font-bold flex items-center gap-1 ${s.text}`}><Zap className="w-3.5 h-3.5" />{p.xp.toLocaleString()} XP</p>
-                      <div className={`mt-3 w-full ${s.height} rounded-t-2xl glass border-b-0 flex items-start justify-center pt-3 shadow-lg ${s.glow}`}>
+                      <div className={`mt-3 w-full ${s.height} rounded-t-2xl rounded-b-md border ${s.block} flex items-start justify-center pt-3`}>
                         <span className={`text-3xl font-bold font-display ${s.text}`}>{i + 1}</span>
                       </div>
                     </motion.div>

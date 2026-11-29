@@ -135,7 +135,7 @@ const MySubmissions = () => {
       <div className="relative z-10">
         <Navbar />
         <div className="max-w-4xl mx-auto px-6 pt-10">
-          <h1 className="text-4xl font-bold font-display mb-2">My <span className="brand-text">Submissions</span></h1>
+          <h1 className="text-4xl font-bold font-display mb-2">My Submissions</h1>
           <p className="text-slate-600 mb-8">Everything you've submitted, with scores and feedback.</p>
 
           {!loading && submissions.length > 0 && (
@@ -172,7 +172,7 @@ const MySubmissions = () => {
               <Inbox className="w-12 h-12 mx-auto mb-4 text-slate-600" />
               <p className="text-slate-900 font-semibold text-lg mb-1">No submissions yet</p>
               <p className="text-slate-600 mb-6">Solve your first challenge and it will show up here.</p>
-              <Link to="/dashboard" className="inline-flex px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-500 to-blue-700 hover:from-sky-400 hover:to-blue-600 transition-all">Go to challenges</Link>
+              <Link to="/dashboard" className="inline-flex px-5 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 transition-all">Go to challenges</Link>
             </div>
           )}
 

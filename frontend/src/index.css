@@ -97,6 +97,10 @@ body {
   color: var(--ink);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+.field-plain { padding-left: 1rem; }
+.tall-only { display: none; }
+@media (min-height: 820px) { .tall-only { display: block; } }
+textarea.field { line-height: 1.5; }
 .field::placeholder { color: #94a3b8; }
 .field:hover { border-color: #94a3b8; }
 .field:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }

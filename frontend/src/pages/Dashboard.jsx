@@ -3,10 +3,8 @@ import { AuthContext } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
 import Navbar from '../components/Navbar';
-import Starfield from '../components/Starfield';
 import Roadmap from '../components/Roadmap';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Zap, Users, Trophy, Flame, Sparkles, TrendingUp, Award, Code2, PenTool, Palette, Layers, Lock, CheckCircle2, Play, Crown, Briefcase } from 'lucide-react';
+import { Zap, Users, Trophy, TrendingUp, Code2, PenTool, Palette, Layers, Lock, CheckCircle2, Play, Crown, Briefcase, Sparkles } from 'lucide-react';
 
 const CATEGORIES = [
   { id: 'ALL', label: 'All', icon: Sparkles },
@@ -17,16 +15,25 @@ const CATEGORIES = [
 
 const DIFFICULTIES = ['ALL', 'VERY BASIC', 'EASY', 'NORMAL', 'HARD'];
 
+const sentenceCase = (s = '') => s.charAt(0) + s.slice(1).toLowerCase();
+
+const TONES = {
+  amber: 'bg-amber-50 text-amber-600',
+  emerald: 'bg-emerald-50 text-emerald-600',
+  blue: 'bg-blue-50 text-blue-600',
+  slate: 'bg-slate-100 text-slate-600',
+};
+
 const Dashboard = () => {
   const { user } = useContext(AuthContext);
   const [challenges, setChallenges] = useState([]);
   const [progress, setProgress] = useState({ completedIds: [], unlockedIds: [], nextId: null, passScore: 70 });
   const [rank, setRank] = useState('...');
   const [loading, setLoading] = useState(true);
-  
+
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [activeDifficulty, setActiveDifficulty] = useState('ALL');
-  
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -49,7 +56,7 @@ const Dashboard = () => {
     fetchDashboardData();
   }, []);
 
-  // Completed / locked state now comes from the server, so it can't be bypassed
+  // Completed / locked state comes from the server, so it can't be bypassed
   const isChallengePassed = (challengeId) => progress.completedIds.includes(challengeId);
   const isChallengeLocked = (challenge) => !progress.unlockedIds.includes(challenge.id);
 
@@ -61,52 +68,49 @@ const Dashboard = () => {
 
   const difficultyStyle = (level) => {
     switch (level) {
-      case 'VERY BASIC': return 'text-blue-600 bg-blue-50 border-blue-200';
-      case 'EASY': return 'text-emerald-600 bg-emerald-50 border-emerald-200';
-      case 'NORMAL': return 'text-amber-600 bg-amber-50 border-amber-200';
-      case 'HARD': return 'text-red-600 bg-red-50 border-red-200';
-      default: return 'text-slate-500 bg-slate-100 border-slate-300';
+      case 'VERY BASIC': return 'text-sky-700 bg-sky-50 border-sky-200';
+      case 'EASY': return 'text-emerald-700 bg-emerald-50 border-emerald-200';
+      case 'NORMAL': return 'text-amber-700 bg-amber-50 border-amber-200';
+      case 'HARD': return 'text-red-700 bg-red-50 border-red-200';
+      default: return 'text-slate-600 bg-slate-100 border-slate-200';
     }
   };
 
-  const categoryGradient = (cat) => {
-    switch (cat) {
-      case 'CODING': return 'from-blue-500 via-sky-500 to-blue-600';
-      case 'DESIGN': return 'from-blue-500 via-blue-500 to-blue-700';
-      case 'WRITING': return 'from-blue-500 via-blue-500 to-blue-700';
-      default: return 'from-slate-500 to-slate-600';
-    }
-  };
+  const totalPath = challenges.filter((c) => !c.isPremium).length;
+  const firstName = (user?.name || '').split(' ')[0];
+
+  const stats = [
+    { icon: Zap, label: 'Total XP', value: (user?.xp || 0).toLocaleString(), sub: 'Earned by passing challenges', tone: 'amber' },
+    { icon: CheckCircle2, label: 'Completed', value: `${progress.completedIds.length} / ${totalPath}`, sub: 'Challenges passed', tone: 'emerald' },
+    { icon: TrendingUp, label: 'Rank', value: rank, sub: 'On the leaderboard', tone: 'blue' },
+    { icon: Trophy, label: 'Account', value: sentenceCase(user?.role || ''), sub: 'Account type', tone: 'slate' },
+  ];
 
   return (
     <div className="min-h-screen cosmic-bg relative pb-20">
-      <Starfield />
       <div className="relative z-10">
         <Navbar />
 
-        <div className="max-w-7xl mx-auto p-8">
-          {/* Hero & Stats */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12 text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-bold mb-3 font-display">Hey, <span className="brand-text">{user?.name}</span> 👋</h1>
-            <p className="text-slate-600 text-lg">Pick up where you left off, or choose a topic and difficulty below.</p>
-          </motion.div>
+        <div className="max-w-7xl mx-auto px-6 py-10">
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Welcome back, {firstName}</h1>
+            <p className="text-slate-600 text-lg mt-1">Pick up where you left off, or choose a topic and difficulty below.</p>
+          </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-            {[
-              { icon: Zap, label: 'Total XP', value: (user?.xp || 0).toLocaleString(), sub: 'Earn XP by passing challenges', gradient: 'from-amber-400 to-amber-500' },
-              { icon: Flame, label: 'Completed', value: `${progress.completedIds.length} / ${challenges.filter((c) => !c.isPremium).length}`, sub: 'Challenges passed', gradient: 'from-emerald-400 to-teal-500' },
-              { icon: Trophy, label: 'Your Role', value: user?.role, sub: 'Account type', gradient: 'from-blue-500 to-blue-600' },
-              { icon: TrendingUp, label: 'Rank', value: rank, sub: 'On the leaderboard', gradient: 'from-sky-400 to-blue-500' },
-            ].map((stat, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className="relative glass rounded-2xl p-5 overflow-hidden hover:border-blue-300 transition-colors">
-                <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${stat.gradient} opacity-20 blur-3xl`} />
-                <div className="relative">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center mb-3 shadow-lg`}><stat.icon className="w-6 h-6 text-white" /></div>
-                  <p className="text-xs text-slate-600 uppercase tracking-wider mb-1">{stat.label}</p>
-                  <p className={`font-bold font-display ${stat.label === 'Your Role' ? 'text-2xl brand-text' : 'text-3xl text-slate-900'}`}>{stat.value}</p>
-                  <p className="text-xs text-slate-500 mt-1">{stat.sub}</p>
+          {/* Stats */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+            {stats.map((stat) => (
+              <div key={stat.label} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex items-center gap-3 sm:gap-4">
+                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${TONES[stat.tone]}`}>
+                  <stat.icon className="w-6 h-6" />
                 </div>
-              </motion.div>
+                <div className="min-w-0">
+                  <p className="text-sm text-slate-500">{stat.label}</p>
+                  <p className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight truncate">{stat.value}</p>
+                  <p className="hidden sm:block text-xs text-slate-500 mt-0.5 truncate">{stat.sub}</p>
+                </div>
+              </div>
             ))}
           </div>
 
@@ -121,130 +125,126 @@ const Dashboard = () => {
 
           {/* Interview Prep teaser */}
           {user?.role !== 'COMPANY' && (
-            <div className="glass rounded-2xl border border-amber-200 p-5 mb-10 flex flex-col md:flex-row md:items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center flex-shrink-0"><Briefcase className="w-6 h-6 text-white" /></div>
+            <div className="bg-amber-50 rounded-2xl border border-amber-200 p-5 mb-10 flex flex-col md:flex-row md:items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0"><Briefcase className="w-6 h-6" /></div>
               <div className="flex-1">
-                <h3 className="font-bold font-display text-lg">Interview Prep <span className="text-xs text-amber-700 ml-1">PREMIUM</span></h3>
+                <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">Interview Prep <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Premium</span></h3>
                 <p className="text-sm text-slate-600">Company-style questions (TCS, Infosys, Amazon, Google...) and bonus challenges.</p>
               </div>
-              <button onClick={() => navigate(user?.isPremium ? '/interview' : '/premium')} className="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 flex items-center justify-center gap-2 hover:from-amber-300 hover:to-amber-400 transition-all">
+              <button onClick={() => navigate(user?.isPremium ? '/interview' : '/premium')} className="px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-500 text-slate-900 flex items-center justify-center gap-2 transition-colors">
                 <Crown className="w-4 h-4" /> {user?.isPremium ? 'Open Interview Prep' : 'Unlock with Premium'}
               </button>
             </div>
           )}
 
-          {/* Filters */}
-          <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 mb-8">
-            <h2 className="text-3xl font-bold font-display flex items-center gap-3">
-              <Layers className="w-7 h-7 text-blue-600" /> Learning Path <span className="text-sm font-medium text-slate-500 ml-1">({filteredChallenges.length})</span>
+          {/* Toolbar */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+              <Layers className="w-6 h-6 text-blue-600" /> Learning path
+              <span className="text-sm font-medium text-slate-500">{filteredChallenges.length} challenges</span>
             </h2>
 
-            <div className="flex flex-col gap-3 w-full xl:w-auto">
-              <div className="flex flex-wrap gap-2 p-1.5 glass rounded-2xl border border-slate-200">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex p-1 bg-slate-100 rounded-xl">
                 {CATEGORIES.map((cat) => (
-                  <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${activeCategory === cat.id ? 'bg-blue-100 text-slate-900 border border-blue-200' : 'text-slate-600 hover:text-slate-900'}`}>
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                      activeCategory === cat.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
                     <cat.icon className="w-4 h-4" /> {cat.label}
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-2 p-1.5 glass rounded-2xl border border-slate-200">
+              <select
+                value={activeDifficulty}
+                onChange={(e) => setActiveDifficulty(e.target.value)}
+                aria-label="Filter by difficulty"
+                className="bg-white border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-700 px-3.5 py-2.5 cursor-pointer focus:outline-none focus:border-blue-600"
+              >
                 {DIFFICULTIES.map((diff) => (
-                  <button key={diff} onClick={() => setActiveDifficulty(diff)} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeDifficulty === diff ? 'bg-blue-100 text-slate-900 border border-blue-200' : 'text-slate-600 hover:text-slate-900'}`}>
-                    {diff}
-                  </button>
+                  <option key={diff} value={diff}>{diff === 'ALL' ? 'All difficulties' : sentenceCase(diff)}</option>
                 ))}
-              </div>
+              </select>
             </div>
           </div>
 
-          {/* Challenge Grid (With Locking Logic) */}
+          {/* Challenge grid */}
           {loading && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[0, 1, 2].map((n) => <div key={n} className="skeleton h-64 rounded-2xl" />)}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[0, 1, 2].map((n) => <div key={n} className="skeleton h-56 rounded-2xl" />)}
             </div>
           )}
           {!loading && filteredChallenges.length === 0 && (
-            <div className="glass rounded-2xl p-12 text-center text-slate-600">
-              <Layers className="w-10 h-10 mx-auto mb-3 text-slate-600" />
+            <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+              <Layers className="w-10 h-10 mx-auto mb-3 text-slate-300" />
               <p className="font-semibold text-slate-900 mb-1">No challenges match these filters</p>
-              <button onClick={() => { setActiveCategory('ALL'); setActiveDifficulty('ALL'); }} className="text-sm text-blue-600 hover:text-blue-700">Reset filters</button>
+              <p className="text-sm text-slate-500 mb-4">Try a different category or difficulty.</p>
+              <button onClick={() => { setActiveCategory('ALL'); setActiveDifficulty('ALL'); }} className="text-sm font-semibold text-blue-600 hover:text-blue-700">Reset filters</button>
             </div>
           )}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence>
-              {filteredChallenges.map((challenge) => {
-                const isLocked = isChallengeLocked(challenge);
-                const isPassed = isChallengePassed(challenge.id);
 
-                return (
-                  <motion.div layout key={challenge.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className={`group relative ${isLocked ? 'opacity-70' : ''}`}>
-                    
-                    <div className={`absolute -inset-0.5 bg-gradient-to-r ${categoryGradient(challenge.category)} rounded-3xl ${isLocked ? 'opacity-0' : 'opacity-0 group-hover:opacity-25'} blur-lg transition-opacity duration-500`} />
-                    
-                    <div className={`relative glass rounded-2xl p-6 h-full flex flex-col border ${isPassed ? 'border-emerald-200' : 'border-slate-200'} overflow-hidden`}>
-                      
-                      {/* Locked Overlay */}
-                      {isLocked && (
-                        <div className="absolute inset-0 bg-white/70 backdrop-blur-sm z-10 flex flex-col items-center justify-center text-center p-6 rounded-2xl">
-                          <Lock className="w-10 h-10 text-slate-500 mb-3" />
-                          <p className="text-slate-900 font-bold text-lg font-display mb-1">Locked</p>
-                          <p className="text-slate-600 text-xs">Complete the previous challenge to unlock this step.</p>
-                        </div>
-                      )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredChallenges.map((challenge) => {
+              const isLocked = isChallengeLocked(challenge);
+              const isPassed = isChallengePassed(challenge.id);
 
-                      <div className="relative flex-1 flex flex-col">
-                        <div className="flex justify-between items-center mb-2">
-                          <span className={`text-xs font-bold px-3 py-1.5 rounded-full bg-gradient-to-r ${categoryGradient(challenge.category)} text-white shadow-lg`}>
-                            {challenge.category}
-                          </span>
-                          <span className={`text-xs font-bold px-3 py-1.5 rounded-full border ${difficultyStyle(challenge.difficulty)}`}>
-                            {challenge.difficulty}
-                          </span>
-                        </div>
+              return (
+                <div
+                  key={challenge.id}
+                  className={`rounded-2xl border p-5 h-full flex flex-col transition-shadow ${
+                    isLocked
+                      ? 'bg-slate-50 border-slate-200'
+                      : isPassed
+                        ? 'bg-white border-emerald-200 hover:shadow-md hover:shadow-slate-900/5'
+                        : 'bg-white border-slate-200 hover:border-blue-300 hover:shadow-md hover:shadow-slate-900/5'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <p className="text-xs font-semibold text-slate-500">Step {challenge.order} · {challenge.topic}</p>
+                    {isPassed && <CheckCircle2 className="w-5 h-5 text-emerald-600" aria-label="Completed" />}
+                    {isLocked && <Lock className="w-4 h-4 text-slate-400" aria-label="Locked" />}
+                  </div>
 
-                        <div className="flex items-center justify-between mb-3">
-                          <p className="text-xs text-blue-700 font-semibold uppercase tracking-wider">Step {challenge.order} • {challenge.topic}</p>
-                          {isPassed && <CheckCircle2 className="w-5 h-5 text-emerald-600" />}
-                        </div>
-                        
-                        <h3 className="text-xl font-bold text-slate-900 mb-3 font-display group-hover:text-blue-700 transition-colors">
-                          {challenge.title}
-                        </h3>
-                        <p className="text-slate-600 text-sm mb-5 line-clamp-3 flex-1">{challenge.description}</p>
+                  <h3 className={`text-lg font-bold mb-2 ${isLocked ? 'text-slate-500' : 'text-slate-900'}`}>{challenge.title}</h3>
+                  <p className={`text-sm mb-4 line-clamp-3 flex-1 ${isLocked ? 'text-slate-400' : 'text-slate-600'}`}>{challenge.description}</p>
 
-                        <div className="flex justify-between items-center pt-4 border-t border-slate-200 mb-4">
-                          <span className="text-amber-600 font-bold text-sm flex items-center gap-1.5"><Zap className="w-4 h-4" /> {challenge.xpReward} XP</span>
-                        </div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${isLocked ? 'text-slate-500 bg-slate-100 border-slate-200' : difficultyStyle(challenge.difficulty)}`}>
+                      {sentenceCase(challenge.difficulty)}
+                    </span>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">{sentenceCase(challenge.category)}</span>
+                    <span className={`ml-auto text-sm font-bold flex items-center gap-1 ${isLocked ? 'text-slate-400' : 'text-amber-600'}`}><Zap className="w-4 h-4" /> {challenge.xpReward} XP</span>
+                  </div>
 
-                        <div className="flex gap-2">
-                          <button 
-                            disabled={isLocked}
-                            onClick={() => navigate(`/challenge/${challenge.id}`)} 
-                            className={`flex-1 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${
-                              isLocked 
-                                ? 'bg-slate-200 text-slate-600 cursor-not-allowed' 
-                                : isPassed
-                                  ? 'bg-emerald-600/90 hover:bg-emerald-500 text-white'
-                                  : 'bg-gradient-to-r from-sky-500 to-blue-700 hover:from-sky-400 hover:to-blue-600 text-white btn-shimmer'
-                            }`}
-                          >
-                            {isLocked ? 'Locked' : isPassed ? 'Review Challenge' : 'Enter Challenge'}
-                            {!isLocked && !isPassed && <Play className="w-4 h-4" />}
-                          </button>
-                          
-                          {challenge.creatorId === user?.id && (
-                            <button onClick={() => navigate(`/challenge/${challenge.id}/submissions`)} className="p-2.5 bg-blue-100 hover:bg-blue-100 border border-blue-200 rounded-xl transition-all" title="View Submissions">
-                              <Users className="w-4 h-4 text-blue-600" />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+                  <div className="flex gap-2">
+                    <button
+                      disabled={isLocked}
+                      onClick={() => navigate(`/challenge/${challenge.id}`)}
+                      className={`flex-1 py-2.5 rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2 ${
+                        isLocked
+                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                          : isPassed
+                            ? 'bg-white border border-slate-300 hover:bg-slate-50 text-slate-800'
+                            : 'bg-blue-600 hover:bg-blue-700 text-white'
+                      }`}
+                    >
+                      {isLocked ? 'Locked' : isPassed ? 'Review challenge' : 'Start challenge'}
+                      {!isLocked && !isPassed && <Play className="w-4 h-4" />}
+                    </button>
+
+                    {challenge.creatorId === user?.id && (
+                      <button onClick={() => navigate(`/challenge/${challenge.id}/submissions`)} className="p-2.5 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-colors" title="View submissions" aria-label="View submissions">
+                        <Users className="w-4 h-4 text-slate-600" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

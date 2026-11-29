@@ -240,7 +240,7 @@ const ChallengeDetail = () => {
             <h2 className="text-2xl font-bold text-slate-900 mb-2 font-display">Premium question</h2>
             <p className="text-slate-600 text-sm mb-6">“{challenge.title}” is part of Interview Prep. Upgrade to Premium, or earn free Premium days, to open it.</p>
             <div className="flex gap-3 justify-center">
-              <button onClick={() => navigate('/premium')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900">Get Premium</button>
+              <button onClick={() => navigate('/premium')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-amber-400 hover:bg-amber-500 text-slate-900">Get Premium</button>
               <button onClick={() => navigate('/earn')} className="px-6 py-2.5 rounded-xl font-bold text-sm glass border border-slate-300 text-slate-900">Earn it free</button>
             </div>
           </div>
@@ -259,7 +259,7 @@ const ChallengeDetail = () => {
             <Lock className="w-14 h-14 text-slate-500 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-slate-900 mb-2 font-display">This step is locked</h2>
             <p className="text-slate-600 text-sm mb-6">Finish the previous step on your roadmap (score {progress.passScore}+) to unlock “{challenge.title}”.</p>
-            <button onClick={() => navigate('/dashboard')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-blue-700 text-white">Back to Roadmap</button>
+            <button onClick={() => navigate('/dashboard')} className="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white">Back to Roadmap</button>
           </div>
         </div>
       </div>
@@ -326,7 +326,7 @@ const ChallengeDetail = () => {
                   ) : (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col h-full">
                       <div className="flex-shrink-0 mb-4">
-                        <div className="flex items-center gap-2 mb-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                        <div className="flex items-center gap-2 mb-2 text-sm font-medium text-slate-500">
                           <span>Step {challenge.order}</span>
                           <span>•</span>
                           <span>{challenge.topic}</span>
@@ -389,7 +389,7 @@ const ChallengeDetail = () => {
 
             {/* Right Pane: Editor */}
             <div className="lg:col-span-7 flex flex-col h-full min-h-0">
-              <div className="flex-1 glass rounded-2xl border border-slate-200 flex flex-col overflow-hidden shadow-2xl relative">
+              <div className="flex-1 glass rounded-2xl border border-slate-200 flex flex-col overflow-hidden shadow-sm relative">
                 
                 <div className="bg-white/90 px-4 py-3 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
                   <div className="flex items-center gap-2">
@@ -412,11 +412,11 @@ const ChallengeDetail = () => {
                     </div>
 
                     {!submission && (
-                      <div className="bg-white/90 px-4 py-3 border-t border-slate-200 flex items-center justify-between flex-shrink-0">
+                      <div className="bg-white pl-4 pr-20 py-3 border-t border-slate-200 flex items-center justify-between flex-shrink-0">
                         <button type="button" onClick={handleRunTests} disabled={isRunningTests} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${isRunningTests ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}`}>
                           {isRunningTests ? <div className="w-3 h-3 border-2 border-slate-300 border-t-slate-700 rounded-full animate-spin" /> : <Play className="w-3 h-3" />} Run Tests
                         </button>
-                        <button type="submit" disabled={submitting} className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${submitting ? 'bg-slate-200 text-slate-600' : 'bg-blue-600 hover:bg-blue-500 text-white glow-blue'}`}>
+                        <button type="submit" disabled={submitting} className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${submitting ? 'bg-slate-200 text-slate-600' : 'bg-blue-600 hover:bg-blue-700 text-white glow-blue'}`}>
                           {submitting ? 'Evaluating...' : 'Submit Solution'}
                           {!submitting && <Send className="w-4 h-4" />}
                         </button>
@@ -428,7 +428,7 @@ const ChallengeDetail = () => {
                     {showTestPanel && (
                       <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} className="absolute bottom-0 left-0 right-0 h-64 bg-white border-t border-slate-200 shadow-2xl z-30 flex flex-col">
                         <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 bg-slate-50">
-                          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Test Results</span>
+                          <span className="text-sm font-bold text-slate-700 flex items-center gap-2">Test results{!isRunningTests && testResults.length > 0 && (<span className={`text-xs font-semibold px-2 py-0.5 rounded-md ${testResults.every((r) => r.passed) ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>{testResults.filter((r) => r.passed).length}/{testResults.length} passed</span>)}</span>
                           <button onClick={() => setShowTestPanel(false)} className="text-slate-500 hover:text-slate-900 p-1"><X className="w-4 h-4" /></button>
                         </div>
                         <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
@@ -492,23 +492,33 @@ const ChallengeDetail = () => {
                   {submission && (
                     <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} className="absolute inset-0 bg-slate-50 z-40 flex flex-col p-6 overflow-y-auto">
                       <div className="flex justify-between items-center mb-6 flex-shrink-0">
-                        <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2"><CheckCircle2 className="w-6 h-6 text-emerald-600" /> Evaluation Complete</h3>
+                        <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">{submission.score >= passScore ? <CheckCircle2 className="w-6 h-6 text-emerald-600" /> : <AlertCircle className="w-6 h-6 text-amber-600" />} Evaluation complete</h3>
                         <button onClick={() => setSubmission(null)} className="p-2 hover:bg-slate-100 rounded-lg text-slate-600"><X className="w-5 h-5" /></button>
                       </div>
                       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 min-h-0">
                         <div className="bg-white/90 rounded-2xl border border-slate-200 p-6 flex flex-col items-center justify-center text-center">
-                          <span className="text-sm text-slate-600 uppercase tracking-widest font-bold mb-4">{submission.status === 'LOCAL_GRADED' ? 'Instant Score (Provisional)' : 'AI Score'}</span>
-                          <div className="text-6xl font-black text-slate-900">{submission.score}<span className="text-lg text-slate-500">/100</span></div>
-                          <div className="mt-6 px-4 py-2 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-2">
+                          <span className={`text-xs font-bold px-3 py-1 rounded-full mb-5 border ${submission.score >= passScore ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>{submission.score >= passScore ? 'Passed' : 'Not passed yet'}</span>
+                          <div className="relative w-36 h-36">
+                            <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90" aria-hidden="true">
+                              <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" strokeWidth="10" />
+                              <circle cx="60" cy="60" r="52" fill="none" strokeWidth="10" strokeLinecap="round" stroke={submission.score >= passScore ? '#059669' : '#d97706'} strokeDasharray={`${(Math.max(0, Math.min(100, submission.score)) / 100) * 326.7} 326.7`} />
+                            </svg>
+                            <div className="absolute inset-0 flex flex-col items-center justify-center">
+                              <span className="text-4xl font-extrabold text-slate-900">{submission.score}</span>
+                              <span className="text-xs text-slate-500">out of 100</span>
+                            </div>
+                          </div>
+                          <p className="text-sm text-slate-600 mt-3">{submission.status === 'LOCAL_GRADED' ? 'Instant score (provisional)' : 'AI score'}</p>
+                          <div className="mt-5 px-4 py-2 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-2">
                             <Zap className="w-4 h-4 text-amber-600" /><span className="text-amber-600 font-bold text-xl">+{submission.xpEarned} XP</span>
                           </div>
                           {submission.score >= passScore ? (
                             nextChallenge ? (
-                              <button type="button" onClick={() => navigate(`/challenge/${nextChallenge.id}`)} className="mt-6 flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white transition-all">
+                              <button type="button" onClick={() => navigate(`/challenge/${nextChallenge.id}`)} className="mt-6 flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white transition-all">
                                 Next step: {nextChallenge.title} <ArrowRight className="w-4 h-4" />
                               </button>
                             ) : (
-                              <button type="button" onClick={() => navigate('/dashboard')} className="mt-6 px-5 py-2.5 rounded-xl font-bold text-sm bg-green-600 hover:bg-green-500 text-white transition-all">🎉 Path complete — back to Roadmap</button>
+                              <button type="button" onClick={() => navigate('/dashboard')} className="mt-6 px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition-all">🎉 Path complete — back to Roadmap</button>
                             )
                           ) : (
                             <div className="mt-6 text-center">
@@ -518,7 +528,7 @@ const ChallengeDetail = () => {
                           )}
                         </div>
                         <div className="bg-white/90 rounded-2xl border border-slate-200 p-6 flex flex-col min-h-0">
-                          <h4 className="flex items-center gap-2 text-sm font-bold text-slate-700 uppercase tracking-wider mb-4 border-b border-slate-200 pb-3 flex-shrink-0"><Sparkles className="w-4 h-4 text-blue-600" /> Detailed Feedback</h4>
+                          <h4 className="flex items-center gap-2 text-sm font-bold text-slate-800 mb-4 border-b border-slate-200 pb-3 flex-shrink-0"><Sparkles className="w-4 h-4 text-blue-600" /> Detailed feedback</h4>
                           <div className="flex-1 text-sm text-slate-700 leading-relaxed overflow-y-auto custom-scrollbar pr-2 prose  max-w-none">
                             <ReactMarkdown>{submission.feedback}</ReactMarkdown>
                           </div>

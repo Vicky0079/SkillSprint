@@ -56,7 +56,7 @@ const Landing = () => (
         </motion.div>
 
         {/* Product preview */}
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative pb-6">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-blue-900/5 overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50">
               <div className="flex gap-1.5">
@@ -77,7 +77,7 @@ const Landing = () => (
               </div>
             </div>
           </div>
-          <div className="absolute -bottom-5 -left-4 sm:-left-8 bg-white rounded-xl border border-slate-200 shadow-lg px-4 py-3 flex items-center gap-3">
+          <div className="absolute -bottom-6 right-6 bg-white rounded-xl border border-slate-200 shadow-lg px-4 py-3 flex items-center gap-3">
             <span className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"><Check className="w-5 h-5" /></span>
             <div><p className="text-sm font-bold">All tests passed</p><p className="text-xs text-slate-500">+50 XP earned</p></div>
           </div>
