@@ -1,27 +1,66 @@
+
 const axios = require('axios');
 
-// Judge0 language ids: 71 = Python 3, 63 = JavaScript (Node.js)
-const LANGUAGE_IDS = { python: 71, javascript: 63 };
+const LANGUAGE_IDS = {
+  python: 71,
+  javascript: 63,
+};
 
-// Runs code on Judge0 and returns a normalized result.
-// Throws only when Judge0 itself can't be reached (infrastructure problem).
+const JUDGE0_URL =
+  'https://api.onlinecompiler.io/api/judge0/submissions?base64_encoded=false&wait=true';
+
 const executeCode = async (code, language = 'python') => {
-  const response = await axios.post(
-    'https://ce.judge0.com/submissions?base64_encoded=false&wait=true',
-    {
-      language_id: LANGUAGE_IDS[language] || LANGUAGE_IDS.python,
-      source_code: code,
-      stdin: '',
-    },
-    { headers: { 'Content-Type': 'application/json' }, timeout: 30000 }
-  );
+  const apiKey = process.env.ONLINECOMPILER_API_KEY;
 
-  const result = response.data;
-  return {
-    stdout: result.stdout || '',
-    stderr: result.stderr || result.compile_output || '',
-    statusId: result.status?.id || 0,
-  };
+  if (!apiKey) {
+    throw new Error('ONLINECOMPILER_API_KEY is missing from backend environment variables.');
+  }
+
+  const languageId = LANGUAGE_IDS[language];
+
+  if (!languageId) {
+    throw new Error(`Unsupported language: ${language}`);
+  }
+
+  try {
+    const response = await axios.post(
+      JUDGE0_URL,
+      {
+        language_id: languageId,
+        source_code: code,
+        stdin: '',
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Auth-Token': apiKey,
+        },
+        timeout: 30000,
+      }
+    );
+
+    const result = response.data;
+
+    return {
+      stdout: result.stdout || '',
+      stderr: result.stderr || result.compile_output || '',
+      statusId: result.status?.id || 0,
+    };
+  } catch (error) {
+    const details =
+      error.response?.data?.error ||
+      error.response?.data?.message ||
+      error.response?.data ||
+      error.message;
+
+    console.error('OnlineCompiler API Error:', details);
+
+    throw new Error(
+      typeof details === 'string'
+        ? details
+        : JSON.stringify(details)
+    );
+  }
 };
 
 module.exports = { executeCode, LANGUAGE_IDS };

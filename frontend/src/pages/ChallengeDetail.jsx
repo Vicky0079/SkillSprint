@@ -191,7 +191,25 @@ const ChallengeDetail = () => {
         toast.error('Syntax error detected.');
       }
     } catch (err) {
-      setTestResults([{ id: 1, input: 'API Error', expected: 'Success', actual: 'Failed', passed: false, error: "Failed to connect to execution server." }]);
+      const errorMessage =
+        err.response?.data?.error ||
+        err.response?.data?.details ||
+        err.response?.data?.message ||
+        err.message ||
+        "Unknown execution error";
+
+      console.error("Run Tests Error:", err.response?.data || err);
+
+      setTestResults([
+        {
+          id: 1,
+          input: "API Error",
+          expected: "Success",
+          actual: "Failed",
+          passed: false,
+          error: errorMessage,
+        },
+      ]);
     } finally {
       setIsRunningTests(false);
     }
