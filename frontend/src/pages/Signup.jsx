@@ -6,7 +6,7 @@ import { Mail, Lock, User, GraduationCap, Building2, Gift, Eye, EyeOff, Loader2,
 import toast from 'react-hot-toast';
 
 const ROLES = [
-  { id: 'STUDENT', label: 'Student', hint: 'Practice and get hired', icon: GraduationCap },
+  { id: 'STUDENT', label: 'Student', hint: 'Learn and practice coding', icon: GraduationCap },
   { id: 'COMPANY', label: 'Company', hint: 'Post challenges, find talent', icon: Building2 },
 ];
 

@@ -13,16 +13,16 @@ const AuthLayout = ({ children }) => (
       <Link to="/" className="relative z-10 w-fit"><Logo size={40} light textClass="text-2xl" /></Link>
 
       <div className="relative z-10 max-w-md">
-        <h1 className="text-4xl xl:text-5xl font-extrabold leading-tight">Practice real skills. Get instant feedback.</h1>
+        <h1 className="text-4xl xl:text-5xl font-extrabold leading-tight">Learn to code step by step. Get unstuck faster.</h1>
         <p className="mt-5 text-blue-100 text-lg leading-relaxed">
-          Solve challenges step by step, get reviewed by an AI tutor, and climb the leaderboard.
+          Practice one topic at a time, with an AI tutor that tells you what to try next when you are stuck.
         </p>
 
         <ul className="mt-8 space-y-4">
           {[
-            { icon: Code2, text: 'Hands-on coding, design and writing challenges' },
+            { icon: Code2, text: 'A topic-wise path, from Hello World onwards' },
             { icon: Sparkles, text: 'AI hints and reviews whenever you get stuck' },
-            { icon: Trophy, text: 'Earn XP and get noticed by companies' },
+            { icon: Trophy, text: 'Earn XP and climb the leaderboard' },
           ].map((item) => (
             <li key={item.text} className="flex items-center gap-3 text-blue-50">
               <span className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0"><item.icon className="w-5 h-5" /></span>
